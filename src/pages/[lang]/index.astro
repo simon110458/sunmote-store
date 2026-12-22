@@ -29,34 +29,66 @@ const isRtl = lang === 'ar';
   <!-- PayPal SDK：整页只放一次；client-id / currency 需与 PayPal 后台一致 -->
   <script is:inline src="https://www.paypal.com/sdk/js?client-id=BAA_WK7N9Z2n8jhE7yI3JJ-Nmr5kyOrOkMR0ETihtt-tcel0NQXqWj9be0iGxTgF1BMhvD9y4KqeVxUrF8&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
   <style>
-    :root { --bg: #faf9f6; --card: #ffffff; --text: #2c2825; --muted: #6b635b; --accent: #5c4033; --border: #e8e4de; }
+    :root {
+      --bg: #1e1611;                 /* 深色兜底：图片加载不出来时也不会白底 */
+      --card: #ffffff;
+      --text: #2c2825;               /* 深色，用于白色卡片内部 */
+      --muted: #6b635b;
+      --on-photo: #f3ede3;           /* 覆盖在照片上的浅色文字 */
+      --on-photo-soft: rgba(243, 237, 227, 0.72);
+      --accent: #5c4033;
+      --accent-light: #e8c99b;       /* 照片上的暖金色点缀 */
+      --border: #e8e4de;
+      /* 遮罩透明度：觉得照片太亮、压住文字就调大（0.72 → 0.80） */
+      --overlay-top: rgba(20, 16, 13, 0.58);
+      --overlay-bottom: rgba(20, 16, 13, 0.68);
+    }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    html { scroll-behavior: smooth; background-color: var(--bg); }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--on-photo);
+      line-height: 1.6;
+      /* 木工台照片做整页背景：固定满屏图层 + 半透明遮罩压底色（比 background-attachment:fixed 更稳、移动端不卡） */
+    }
+    .studio-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--overlay-top), var(--overlay-bottom)),
+        url("/images/workshop-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
     a { color: inherit; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-    header { max-width: 1100px; margin: 0 auto; padding: 24px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); }
-    .brand { font-size: 1.25rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; border-radius: 4px; }
+    header { max-width: 1100px; margin: 0 auto; padding: 24px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+    .brand { font-size: 1.25rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-photo); text-decoration: none; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
     .langs { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
-    .langs a { text-decoration: none; color: var(--muted); font-size: 0.9rem; padding: 4px 8px 2px; border-bottom: 2px solid transparent; }
-    .langs a:hover { color: var(--accent); }
-    .langs a.active { color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+    .langs a { text-decoration: none; color: var(--on-photo-soft); font-size: 0.9rem; padding: 4px 8px 2px; border-bottom: 2px solid transparent; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
+    .langs a:hover { color: var(--on-photo); }
+    .langs a.active { color: var(--accent-light); font-weight: 600; border-bottom: 2px solid var(--accent-light); }
     .hero { max-width: 800px; margin: 48px auto; text-align: center; padding: 0 20px; }
-    .hero h1 { font-size: 2rem; font-weight: 500; margin-bottom: 12px; color: var(--text); line-height: 1.25; }
-    .hero p { color: var(--muted); font-size: 1.05rem; }
+    .hero h1 { font-size: 2.1rem; font-weight: 500; margin-bottom: 12px; color: var(--on-photo); line-height: 1.25; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5); }
+    .hero p { color: var(--on-photo-soft); font-size: 1.05rem; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
     .grid { max-width: 1100px; margin: 0 auto 60px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(44, 40, 37, 0.08); }
+    /* 产品卡保持白色，卡内文字用深色，保证在照片上清晰 */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; color: var(--text); display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
     .card img { width: 100%; height: 240px; object-fit: cover; background: #edeae4; display: block; }
     .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
-    .card-title { font-size: 1.15rem; font-weight: 600; margin: 0 0 8px; }
+    .card-title { font-size: 1.15rem; font-weight: 600; margin: 0 0 8px; color: var(--text); }
     .card-price { font-size: 1.1rem; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
     .card-desc { font-size: 0.92rem; color: var(--muted); flex: 1; margin-bottom: 18px; }
     .btn { display: block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; padding: 12px; border-radius: 6px; font-weight: 500; transition: opacity 0.2s; }
     .btn:hover { opacity: 0.88; }
     .pp-hosted { min-height: 44px; width: 100%; }
     .pp-hosted .paypal-button { width: 100%; }
-    footer { text-align: center; padding: 30px 20px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+    footer { text-align: center; padding: 30px 20px; color: var(--on-photo-soft); font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.14); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
     footer p { margin: 6px 0; }
     @media (max-width: 520px) {
       header { flex-direction: column; align-items: flex-start; }
@@ -70,6 +102,7 @@ const isRtl = lang === 'ar';
   </style>
 </head>
 <body>
+  <div class="studio-bg" aria-hidden="true"></div>
   <header>
     <a href={`/${lang}/`} class="brand">{site.brand}</a>
     <nav class="langs" aria-label="Language">
