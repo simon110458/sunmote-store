@@ -52,6 +52,17 @@ public/
 5. Save and Deploy，约 1 分钟后获得 `https://<项目名>.pages.dev` 地址
 6. 之后在 Pages 项目 → Custom domains 绑定自己的域名，HTTPS 自动签发
 
+### 部署失败：`Missing entry-point to Worker script or to assets directory`
+
+Cloudflare 的 **Astro preset** 会自动跑 `astro add cloudflare`，把构建切到 Worker/适配器模式，
+随后 `npx wrangler deploy` 因没有 Worker 入口而报这个错。纯静态站不需要那套。
+
+解决（仓库里已含 `wrangler.jsonc`）：
+- 仓库根目录的 **`wrangler.jsonc`** 告诉 wrangler 把 `./dist` 作为静态资产部署（`assets.binding = ASSETS`）。
+- 在 Cloudflare Pages 项目里把 **Framework preset 改成 `None`**（这样就不会自动加 `@astrojs/cloudflare` 适配器），
+  保留 Build command `npm run build`、输出 `dist`、`NODE_VERSION=22`，再点 **Redeploy** 即可。
+- 若你保持 `Astro` preset 也能靠这个 `wrangler.jsonc` 把静态 `dist/` 部署成功；但 `None` 最干净。
+
 ## 上线前必须替换的占位内容
 
 | 位置 | 现在的内容 | 要改成 |
