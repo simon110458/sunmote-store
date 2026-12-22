@@ -102,7 +102,9 @@ const isRtl = lang === 'ar';
     .pp-hosted .paypal-button { width: 100%; }
     footer { text-align: center; padding: 30px 20px; color: var(--on-photo-soft); font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.14); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
     footer p { margin: 6px 0; }
-    footer .footer-tagline { color: var(--on-photo); font-size: 0.92rem; margin: 6px auto 12px; max-width: 760px; }
+    footer .footer-contact { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; margin: 4px 0 12px; }
+    footer .footer-contact a { color: var(--on-photo); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.35); padding-bottom: 1px; }
+    footer .footer-contact a:hover { color: var(--accent-light); border-color: var(--accent-light); }
     @media (max-width: 520px) {
       .header-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
       .brand-logo { height: 36px; }
@@ -170,7 +172,11 @@ const isRtl = lang === 'ar';
   </section>
 
   <footer>
-    <p class="footer-tagline">{t.tagline}</p>
+    <p class="footer-contact" dir="ltr">
+      <a href="https://wa.me/8618665331875?text=Hello%20Sunmote%20Studio" target="_blank" rel="noopener noreferrer">WhatsApp: +86 186 6533 1875</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:hello@sunmotestudio.com">hello@sunmotestudio.com</a>
+    </p>
     <p>{t.note}</p>
     <p>© 2026 {site.brand}</p>
   </footer>
