@@ -1,0 +1,80 @@
+{
+  "items": [
+    {
+      "id": "pet-urn",
+      "price": "$59.00",
+      "image": "/images/pet-urn.jpg",
+      "paypal_url": "https://www.paypal.com/ncp/payment/REPLACE_ME_PET_URN",
+      "hosted_button_id": null,
+      "en": {
+        "name": "Warm-Light Pet Memorial Urn",
+        "desc": "Rounded red cherry wood box with subtle 2700K backlit paw-print motif, removable brass tag peg, and matte wood wax oil finish."
+      },
+      "zh": {
+        "name": "红樱桃木暖光宠物骨灰盒",
+        "desc": "圆角红樱桃实木，内嵌 2700K 柔和背光爪印，配可拆卸黄铜铭牌与哑光木蜡油饰面。"
+      },
+      "ar": {
+        "name": "صندوق تذكاري خشبي للحيوانات الأليفة",
+        "desc": "مصنوع من خشب الكرز الأحمر الطبيعي بإضاءة دافئة خلفية ولوحة نحاسية قابلة للإزالة."
+      }
+    },
+    {
+      "id": "keepsake-box",
+      "price": "$55.00",
+      "image": "/images/keepsake-box.jpg",
+      "paypal_url": "https://www.paypal.com/ncp/payment/REPLACE_ME_BAKHOOR",
+      "hosted_button_id": null,
+      "en": {
+        "name": "Arabic Bakhoor Incense Box",
+        "desc": "Hardwood bakhoor storage box with restrained brass inlay and clean joinery for oud chips, charcoal, and daily rituals."
+      },
+      "zh": {
+        "name": "阿拉伯沉香/巴霍尔香盒",
+        "desc": "实木巴霍尔香盒，克制黄铜镶嵌与精密收口，适合收纳沉香片、炭饼与日常熏香器物。"
+      },
+      "ar": {
+        "name": "صندوق بخور ومعمول خشبي",
+        "desc": "صندوق خشبي للبخور والمعمول بتطعيم نحاسي أنيق وتشطيب متقن للاستخدام اليومي."
+      }
+    },
+    {
+      "id": "prayer-beads",
+      "price": "$68.00",
+      "image": "/images/prayer-beads.jpg",
+      "paypal_url": "https://www.paypal.com/ncp/payment/REPLACE_ME_PRAYER_BEADS",
+      "hosted_button_id": null,
+      "en": {
+        "name": "33-Bead Prayer Beads Gift Box",
+        "desc": "Handcrafted 33-bead tasbih housed in a North American black walnut box featuring restrained brass inlay and eight-pointed star geometry."
+      },
+      "zh": {
+        "name": "阿拉伯 33 珠念珠胡桃木礼盒",
+        "desc": "北美黑胡桃木收纳盒搭配 33 珠手串，内嵌克制黄铜牌与阿拉伯八角星几何纹饰。"
+      },
+      "ar": {
+        "name": "صندوق هدايا مسبحة 33 خرزة",
+        "desc": "مسبحة فاخرة من 33 خرزة داخل صندوق من خشب الجوز الأسود بتطعيم نحاسي وزخرفة النجمة الثمانية."
+      }
+    },
+    {
+      "id": "incense-holder",
+      "price": "$32.00",
+      "image": "/images/incense-holder.jpg",
+      "paypal_url": "https://www.paypal.com/ncp/payment/REPLACE_ME_INCENSE",
+      "hosted_button_id": "ACSHBG9FJ57S4",
+      "en": {
+        "name": "Minimalist Solid Wood Incense Holder",
+        "desc": "Precision CNC-milled ash catcher tray with brass insert. Refined tactile finish designed for quiet daily rituals."
+      },
+      "zh": {
+        "name": "极简实木黄铜香插",
+        "desc": "精密 CNC 铣削落灰槽，搭配黄铜插孔，克制温润，适合日常熏香与静心时刻。"
+      },
+      "ar": {
+        "name": "مبخرة وحامل بخور خشبي بسيط",
+        "desc": "تصميم خشبي دقيق بلمسة نحاسية راقية ووعاء مدمج للرماد، مثالي لأجواء الهدوء اليومية."
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "brand": "Sunmote Studio",
+  "en": {
+    "title": "Sunmote Studio | Artisanal Hardwood Craft & Memorials",
+    "subtitle": "Minimalist aesthetics meets precision joinery. Natural cherry & black walnut, subtle brass inlays, made to last.",
+    "buyBtn": "Order with PayPal",
+    "note": "Custom engraving? Leave your name/message in the PayPal checkout note."
+  },
+  "zh": {
+    "title": "曦尘工作室 Sunmote Studio | 精工实木美学器物",
+    "subtitle": "克制的工业美学与传统木作结合。北美红樱桃木与黑胡桃木，细微黄铜镶嵌，温暖长久。",
+    "buyBtn": "通过 PayPal 购买",
+    "note": "如需定制刻字，请在 PayPal 结账时的备注栏填写文字。"
+  },
+  "ar": {
+    "title": "استوديو صن موت | مصنوعات خشبية فاخرة وهدايا مخصصة",
+    "subtitle": "جماليات بسيطة تجتمع مع الدقة الهندسية. خشب الجوز والكرز الطبيعي مع تطعيمات نحاسية راقية.",
+    "buyBtn": "اطلب الآن عبر PayPal",
+    "note": "هل ترغب في حفر اسم مخصص؟ اكتب النص في ملاحظات الدفع على PayPal."
+  }
+}
