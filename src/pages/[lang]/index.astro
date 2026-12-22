@@ -35,13 +35,15 @@ const isRtl = lang === 'ar';
       --text: #2c2825;               /* 深色，用于白色卡片内部 */
       --muted: #6b635b;
       --on-photo: #f3ede3;           /* 覆盖在照片上的浅色文字 */
-      --on-photo-soft: rgba(243, 237, 227, 0.72);
+      --on-photo-soft: rgba(243, 237, 227, 0.92);
       --accent: #5c4033;
       --accent-light: #e8c99b;       /* 照片上的暖金色点缀 */
       --border: #e8e4de;
-      /* 遮罩透明度：照片太暗就调小、太亮/压住文字就调大。现在偏亮（0.40/0.50） */
-      --overlay-top: rgba(20, 16, 13, 0.40);
-      --overlay-bottom: rgba(20, 16, 13, 0.50);
+      /* 遮罩三段：顶 0.58 / 中 0.68 / 底 0.76（压暗窗框与砖墙高光，保留纹理）。照片太暗就往小调、太亮就往大调 */
+      --overlay-top: rgba(28, 20, 15, 0.58);
+      --overlay-mid: rgba(28, 20, 15, 0.68);
+      --overlay-bottom: rgba(28, 20, 15, 0.76);
+      --header-grad: linear-gradient(to bottom, rgba(28, 20, 15, 0.60), rgba(28, 20, 15, 0.20));
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; background-color: var(--bg); }
@@ -58,7 +60,7 @@ const isRtl = lang === 'ar';
       z-index: -1;
       background-color: var(--bg);
       background-image:
-        linear-gradient(var(--overlay-top), var(--overlay-bottom)),
+        linear-gradient(to bottom, var(--overlay-top), var(--overlay-mid) 55%, var(--overlay-bottom)),
         url("/images/workshop-bg.jpg");
       background-size: cover;
       background-position: center;
@@ -66,15 +68,18 @@ const isRtl = lang === 'ar';
     }
     a { color: inherit; }
     :focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; border-radius: 4px; }
-    header { max-width: 1100px; margin: 0 auto; padding: 24px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
-    .brand { font-size: 1.25rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-photo); text-decoration: none; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
+    header { width: 100%; position: relative; z-index: 1; background-image: var(--header-grad); }
+    .header-inner { max-width: 1100px; margin: 0 auto; padding: 20px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-logo { height: 40px; width: auto; display: block; flex: 0 0 auto; }
+    .brand-text { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-photo); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); white-space: nowrap; }
     .langs { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
     .langs a { text-decoration: none; color: var(--on-photo-soft); font-size: 0.9rem; padding: 4px 8px 2px; border-bottom: 2px solid transparent; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
     .langs a:hover { color: var(--on-photo); }
     .langs a.active { color: var(--accent-light); font-weight: 600; border-bottom: 2px solid var(--accent-light); }
     .hero { max-width: 800px; margin: 48px auto; text-align: center; padding: 0 20px; }
     .hero h1 { font-size: 2.1rem; font-weight: 500; margin-bottom: 12px; color: var(--on-photo); line-height: 1.25; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5); }
-    .hero p { color: var(--on-photo-soft); font-size: 1.05rem; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
+    .hero p { color: var(--on-photo); font-size: 1.05rem; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
     .grid { max-width: 1100px; margin: 0 auto 60px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
     /* 产品卡保持白色，卡内文字用深色，保证在照片上清晰 */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; color: var(--text); display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
@@ -91,7 +96,8 @@ const isRtl = lang === 'ar';
     footer { text-align: center; padding: 30px 20px; color: var(--on-photo-soft); font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.14); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
     footer p { margin: 6px 0; }
     @media (max-width: 520px) {
-      header { flex-direction: column; align-items: flex-start; }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .brand-logo { height: 36px; }
       .hero h1 { font-size: 1.55rem; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -104,12 +110,17 @@ const isRtl = lang === 'ar';
 <body>
   <div class="studio-bg" aria-hidden="true"></div>
   <header>
-    <a href={`/${lang}/`} class="brand">{site.brand}</a>
-    <nav class="langs" aria-label="Language">
-      <a href="/en/" class={lang === 'en' ? 'active' : ''} hreflang="en" lang="en">EN</a>
-      <a href="/zh/" class={lang === 'zh' ? 'active' : ''} hreflang="zh" lang="zh">中文</a>
-      <a href="/ar/" class={lang === 'ar' ? 'active' : ''} hreflang="ar" lang="ar">العربية</a>
-    </nav>
+    <div class="header-inner">
+      <a href={`/${lang}/`} class="brand">
+        <img class="brand-logo" src="/images/sunmote-logo.png" alt="Sunmote Studio" width="316" height="400" />
+        <span class="brand-text">{site.brand}</span>
+      </a>
+      <nav class="langs" aria-label="Language">
+        <a href="/en/" class={lang === 'en' ? 'active' : ''} hreflang="en" lang="en">EN</a>
+        <a href="/zh/" class={lang === 'zh' ? 'active' : ''} hreflang="zh" lang="zh">中文</a>
+        <a href="/ar/" class={lang === 'ar' ? 'active' : ''} hreflang="ar" lang="ar">العربية</a>
+      </nav>
+    </div>
   </header>
 
   <section class="hero">
