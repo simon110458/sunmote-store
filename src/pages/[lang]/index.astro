@@ -39,9 +39,9 @@ const isRtl = lang === 'ar';
       --accent: #5c4033;
       --accent-light: #e8c99b;       /* 照片上的暖金色点缀 */
       --border: #e8e4de;
-      /* 遮罩透明度：觉得照片太亮、压住文字就调大（0.72 → 0.80） */
-      --overlay-top: rgba(20, 16, 13, 0.58);
-      --overlay-bottom: rgba(20, 16, 13, 0.68);
+      /* 遮罩透明度：照片太暗就调小、太亮/压住文字就调大。现在偏亮（0.40/0.50） */
+      --overlay-top: rgba(20, 16, 13, 0.40);
+      --overlay-bottom: rgba(20, 16, 13, 0.50);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; background-color: var(--bg); }
