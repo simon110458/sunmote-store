@@ -7,10 +7,12 @@ export function getStaticPaths() {
     { params: { lang: 'en' } },
     { params: { lang: 'zh' } },
     { params: { lang: 'ar' } },
+    { params: { lang: 'fr' } },
+    { params: { lang: 'es' } },
   ];
 }
 
-const { lang } = Astro.params as { lang: 'en' | 'zh' | 'ar' };
+const { lang } = Astro.params as { lang: 'en' | 'zh' | 'ar' | 'fr' | 'es' };
 const t = site[lang];
 const isRtl = lang === 'ar';
 ---
@@ -80,7 +82,12 @@ const isRtl = lang === 'ar';
     .hero { max-width: 800px; margin: 48px auto; text-align: center; padding: 0 20px; }
     .hero h1 { font-size: 2.1rem; font-weight: 500; margin-bottom: 12px; color: var(--on-photo); line-height: 1.25; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5); }
     .hero p { color: var(--on-photo); font-size: 1.05rem; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
+    .hero .hero-tagline { margin: 14px 0 0; font-size: 0.95rem; color: var(--on-photo); letter-spacing: 0.02em; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
     .grid { max-width: 1100px; margin: 0 auto 60px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+    .about-wrap { max-width: 1100px; margin: 0 auto 56px; padding: 0 20px; }
+    .about { background: rgba(28, 20, 15, 0.58); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 26px 28px; }
+    .about h2 { font-size: 1.35rem; font-weight: 600; margin: 0 0 12px; color: var(--on-photo); }
+    .about p { margin: 0; color: var(--on-photo); font-size: 0.98rem; line-height: 1.75; }
     /* 产品卡保持白色，卡内文字用深色，保证在照片上清晰 */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; color: var(--text); display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
@@ -95,10 +102,14 @@ const isRtl = lang === 'ar';
     .pp-hosted .paypal-button { width: 100%; }
     footer { text-align: center; padding: 30px 20px; color: var(--on-photo-soft); font-size: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.14); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
     footer p { margin: 6px 0; }
+    footer .footer-tagline { color: var(--on-photo); font-size: 0.92rem; margin: 6px auto 12px; max-width: 760px; }
     @media (max-width: 520px) {
       .header-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
       .brand-logo { height: 36px; }
+      .langs { gap: 2px; }
+      .langs a { padding: 4px 6px 2px; }
       .hero h1 { font-size: 1.55rem; }
+      .about { padding: 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -119,6 +130,8 @@ const isRtl = lang === 'ar';
         <a href="/en/" class={lang === 'en' ? 'active' : ''} hreflang="en" lang="en">EN</a>
         <a href="/zh/" class={lang === 'zh' ? 'active' : ''} hreflang="zh" lang="zh">中文</a>
         <a href="/ar/" class={lang === 'ar' ? 'active' : ''} hreflang="ar" lang="ar">العربية</a>
+        <a href="/fr/" class={lang === 'fr' ? 'active' : ''} hreflang="fr" lang="fr">FR</a>
+        <a href="/es/" class={lang === 'es' ? 'active' : ''} hreflang="es" lang="es">ES</a>
       </nav>
     </div>
   </header>
@@ -126,6 +139,7 @@ const isRtl = lang === 'ar';
   <section class="hero">
     <h1>{t.title.split('|')[0]}</h1>
     <p>{t.subtitle}</p>
+    <p class="hero-tagline">{t.tagline}</p>
   </section>
 
   <main class="grid">
@@ -148,7 +162,15 @@ const isRtl = lang === 'ar';
     ))}
   </main>
 
+  <section class="about-wrap" dir={isRtl ? 'rtl' : 'ltr'} aria-labelledby="about-heading">
+    <div class="about">
+      <h2 id="about-heading">{t.aboutLabel} <span dir="ltr" lang="en">{site.brand}</span></h2>
+      <p>{t.about}</p>
+    </div>
+  </section>
+
   <footer>
+    <p class="footer-tagline">{t.tagline}</p>
     <p>{t.note}</p>
     <p>© 2026 {site.brand}</p>
   </footer>

@@ -1,16 +1,17 @@
 # Sunmote Studio · 曦尘工作室
 
-三语（EN / 中文 / العربية）外贸展示站，纯静态。推荐部署：**Cloudflare Pages**（免费、允许商用、带宽不限）。
+五语（EN / 中文 / العربية / FR / ES）外贸展示站，纯静态。推荐部署：**Cloudflare Pages**（免费、允许商用、带宽不限）。
 
 > GitHub Pages 也能托管静态站，但它的官方条款不允许把 Pages 当作以促成商业交易为主的电商/业务站（见 GitHub Pages limits）。本站在产品卡片上直接挂了 PayPal 付款链接，所以请用 Cloudflare Pages。
 
 ## 已包含
 
-- 三语首页：`/en/` `/zh/` `/ar/`，阿拉伯语自动 `dir="rtl"`
+- 五语首页：`/en/` `/zh/` `/ar/` `/fr/` `/es/`，阿拉伯语自动 `dir="rtl"`，品牌名 Sunmote Studio 保持英文拼写
 - 根路径 `/` 自动跳转到 `/en/`
-- 4 款产品卡片（价格、三语名称/简介、PayPal 按钮）
+- 4 款产品卡片（价格、五语名称/简介、PayPal 按钮）
+- 关于区块 + 首屏 / 页脚短句（五语种）
 - 响应式布局（桌面 / 手机）
-- 4 张占位产品图、favicon、基础 SEO meta（title / description / og）
+- 4 张产品图、workshop 背景图、favicon、基础 SEO meta（title / description / og）
 - Decap CMS 后台配置（入口 `/admin/`，GitHub 登录授权需下一步配置）
 - `.gitignore`、`robots.txt`、`.nvmrc`
 
@@ -102,17 +103,17 @@ Cloudflare 的 **Astro preset** 会自动跑 `astro add cloudflare`，把构建�
 
 ```
 sunmote-store/
-├── astro.config.mjs          # 三语路由
+├── astro.config.mjs          # 五语路由
 ├── package.json
 ├── .nvmrc
 ├── src/
 │   ├── data/
-│   │   ├── site.json         # 品牌三语文案
+│   │   ├── site.json         # 品牌五语文案
 │   │   └── products.json     # 4 款产品数据（含 PayPal 链接）
 │   └── pages/
 │       ├── index.astro       # / → /en/ 静态跳转
 │       └── [lang]/
-│           └── index.astro   # 三语首页模板（RTL 自动）
+│           └── index.astro   # 五语首页模板（RTL 自动）
 └── public/
     ├── favicon.svg
     ├── robots.txt
@@ -125,6 +126,6 @@ sunmote-store/
 ## 说明 / 与原方案的差异
 
 - 原方案里 `src/pages/index.astro` 用 `return Astro.redirect('/en/')`，在静态构建下不可用；已改为纯静态 meta refresh + `/en/` 链接，Cloudflare Pages / GitHub Pages 都能用（本地已验证）。
-- 已补 4 张占位产品图，避免上线就破图；替换同名文件即可。
+- 已补 4 张产品图，避免上线就破图；替换同名文件即可。
 - Astro 使用当前最新的 7.x（原方案的 4.15 已过旧）；本地已验证 `astro build` 生成 `/`、`/en/`、`/zh/`、`/ar/` 四个页面，并确认阿拉伯语页面 `dir="rtl"`。
 - 已补基础 SEO meta、favicon、响应式样式和 `.gitignore`。

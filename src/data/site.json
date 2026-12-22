@@ -4,18 +4,45 @@
     "title": "Sunmote Studio | Artisanal Hardwood Craft & Memorials",
     "subtitle": "Minimalist aesthetics meets precision joinery. Natural cherry & black walnut, subtle brass inlays, made to last.",
     "buyBtn": "Order with PayPal",
-    "note": "Custom engraving? Leave your name/message in the PayPal checkout note."
+    "note": "Custom engraving? Leave your name/message in the PayPal checkout note.",
+    "aboutLabel": "About",
+    "about": "Founded by a former medical-device mechanical engineer who stepped away from clinical tolerances to build quieter things. Years of designing precision hardware taught me to care about edge radii, fit, and human touch—now applied to cherry, black walnut, and subtle brass. Working closely with partner workshops, we aim for honest value, crafted for those who seek quietness and considered quality in everyday life.",
+    "tagline": "Crafted for those who seek quietness and considered quality in everyday life."
   },
   "zh": {
     "title": "曦尘工作室 Sunmote Studio | 精工实木美学器物",
     "subtitle": "克制的工业美学与传统木作结合。北美红樱桃木与黑胡桃木，细微黄铜镶嵌，温暖长久。",
     "buyBtn": "通过 PayPal 购买",
-    "note": "如需定制刻字，请在 PayPal 结账时的备注栏填写文字。"
+    "note": "如需定制刻字，请在 PayPal 结账时的备注栏填写文字。",
+    "aboutLabel": "关于",
+    "about": "工作室由一位前医疗器械机械工程师创立。告别高强度的行业节奏后，我把对公差、倒角手感和可靠性的执念，放进了更安静的日常器物里——用人文关怀做设计，与合作工坊紧密打磨细节，把扎实选材与克制定价，留给生活中追求安静与质感的人。",
+    "tagline": "扎实选材与克制定价，留给生活中追求安静与质感的人。"
   },
   "ar": {
-    "title": "استوديو صن موت | مصنوعات خشبية فاخرة وهدايا مخصصة",
+    "title": "Sunmote Studio | مصنوعات خشبية فاخرة وهدايا مخصصة",
     "subtitle": "جماليات بسيطة تجتمع مع الدقة الهندسية. خشب الجوز والكرز الطبيعي مع تطعيمات نحاسية راقية.",
     "buyBtn": "اطلب الآن عبر PayPal",
-    "note": "هل ترغب في حفر اسم مخصص؟ اكتب النص في ملاحظات الدفع على PayPal."
+    "note": "هل ترغب في حفر اسم مخصص؟ اكتب النص في ملاحظات الدفع على PayPal.",
+    "aboutLabel": "عن",
+    "about": "تأسس الاستوديو على يد مهندس ميكانيكي سابق في مجال الأجهزة الطبية، قرر الابتعاد عن ضغوط العمل السريع ليصنع قطعاً أكثر هدوءاً. سنوات من العمل على التصاميم الدقيقة علّمتني الاهتمام بانسيابية الحواف، ودقة التعشيق، وملمس الخامات—وهي العناية ذاتها التي أضعها اليوم في خشب الكرز، والجوز الأسود، وتطعيمات النحاس الهادئة. بالتعاون الوثيق مع ورش شريكة، نقدم قيمة صادقة وقطعاً صُنعت لمن يبحثون عن الهدوء والجودة المتقنة في حياتهم اليومية.",
+    "tagline": "صُنعت لمن يبحثون عن الهدوء والجودة المتقنة في حياتهم اليومية."
+  },
+  "fr": {
+    "title": "Sunmote Studio | Artisanat du bois noble et objets de mémoire",
+    "subtitle": "L’esthétique minimaliste rencontre une menuiserie de précision. Cerisier et noyer noir naturels, discrets filets de laiton, conçus pour durer.",
+    "buyBtn": "Commander avec PayPal",
+    "note": "Gravure personnalisée ? Indiquez votre nom ou votre message dans les notes de paiement PayPal.",
+    "aboutLabel": "À propos de",
+    "about": "Fondé par un ancien ingénieur mécanique dans le matériel médical qui a quitté les tolérances cliniques pour façonner des objets plus apaisés. Des années de conception de précision m’ont appris l’exigence des chanfreins, de l’ajustement et du toucher—aujourd’hui au service du cerisier, du noyer noir et du laiton discret. En lien étroit avec des ateliers partenaires, nous visons un prix juste et sincère, pensé pour celles et ceux qui recherchent le calme et la qualité au quotidien.",
+    "tagline": "Pensé pour celles et ceux qui recherchent le calme et la qualité au quotidien."
+  },
+  "es": {
+    "title": "Sunmote Studio | Artesanía en maderas nobles y objetos conmemorativos",
+    "subtitle": "La estética minimalista se encuentra con la ebanistería de precisión. Cerezo y nogal negro naturales, sutiles incrustaciones de latón, hechos para durar.",
+    "buyBtn": "Comprar con PayPal",
+    "note": "¿Grabado personalizado? Indica tu nombre o mensaje en las notas del pago de PayPal.",
+    "aboutLabel": "Sobre",
+    "about": "Fundado por un exingeniero mecánico de dispositivos médicos que dejó atrás las tolerancias clínicas para crear objetos más serenos. Años diseñando piezas de precisión me enseñaron a cuidar los cantos, el encaje y el tacto—ahora aplicados al cerezo, el nogal negro y el latón sutil. Trabajando codo a codo con talleres asociados, buscamos un valor honesto, hecho para quienes buscan calma y calidad en su día a día.",
+    "tagline": "Hecho para quienes buscan calma y calidad en su día a día."
   }
 }

@@ -17,6 +17,14 @@
       "ar": {
         "name": "صندوق تذكاري خشبي للحيوانات الأليفة",
         "desc": "مصنوع من خشب الكرز الأحمر الطبيعي بإضاءة دافئة خلفية ولوحة نحاسية قابلة للإزالة."
+      },
+      "fr": {
+        "name": "Urne mémorielle pour animaux à lumière douce",
+        "desc": "Boîte en cerisier rouge aux angles arrondis, motif de patte rétroéclairé à 2700 K, cheville porte-étiquette en laiton amovible et finition mate à l’huile-cire."
+      },
+      "es": {
+        "name": "Urna conmemorativa para mascotas con luz cálida",
+        "desc": "Caja de cerezo rojo con esquinas redondeadas, motivo de huella con retroiluminación cálida de 2700 K, perno de placa de latón extraíble y acabado mate de aceite y cera para madera."
       }
     },
     {
@@ -36,6 +44,14 @@
       "ar": {
         "name": "صندوق بخور ومعمول خشبي",
         "desc": "صندوق خشبي للبخور والمعمول بتطعيم نحاسي أنيق وتشطيب متقن للاستخدام اليومي."
+      },
+      "fr": {
+        "name": "Boîte à encens bakhoor arabe",
+        "desc": "Boîte de rangement en bois noble pour le bakhoor, avec fin filet de laiton et assemblages soignés pour copeaux d’oud, charbon et rituels quotidiens."
+      },
+      "es": {
+        "name": "Caja árabe para incienso bakhoor",
+        "desc": "Caja de madera noble para guardar bakhoor, con sobria incrustación de latón y juntas limpias para virutas de oud, carbón y rituales diarios."
       }
     },
     {
@@ -55,6 +71,14 @@
       "ar": {
         "name": "صندوق هدايا مسبحة 33 خرزة",
         "desc": "مسبحة فاخرة من 33 خرزة داخل صندوق من خشب الجوز الأسود بتطعيم نحاسي وزخرفة النجمة الثمانية."
+      },
+      "fr": {
+        "name": "Coffret cadeau de chapelet 33 grains",
+        "desc": "Tasbih artisanal de 33 grains logé dans une boîte en noyer noir d’Amérique du Nord, avec fin filet de laiton et motif géométrique en étoile à huit branches."
+      },
+      "es": {
+        "name": "Estuche de regalo con rosario de 33 cuentas",
+        "desc": "Tasbih artesanal de 33 cuentas en una caja de nogal negro norteamericano, con sobria incrustación de latón y geometría de estrella de ocho puntas."
       }
     },
     {
@@ -74,6 +98,14 @@
       "ar": {
         "name": "مبخرة وحامل بخور خشبي بسيط",
         "desc": "تصميم خشبي دقيق بلمسة نحاسية راقية ووعاء مدمج للرماد، مثالي لأجواء الهدوء اليومية."
+      },
+      "fr": {
+        "name": "Porte-encens minimaliste en bois massif",
+        "desc": "Bac à cendres fraisé avec précision par CNC et insert en laiton. Finition tactile raffinée, pensée pour des rituels quotidiens silencieux."
+      },
+      "es": {
+        "name": "Portaincienso minimalista de madera maciza",
+        "desc": "Bandeja recogecenizas fresada con precisión por CNC con inserto de latón. Acabado táctil refinado, pensado para rituales diarios silenciosos."
       }
     }
   ]

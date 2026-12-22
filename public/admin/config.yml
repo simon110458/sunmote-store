@@ -14,7 +14,7 @@ collections:
   - name: "settings"
     label: "站点设置与文案"
     files:
-      - label: "全站三语文案"
+      - label: "全站五语文案"
         name: "site"
         file: "src/data/site.json"
         fields:
@@ -27,6 +27,9 @@ collections:
               - { label: "副标题", name: "subtitle", widget: "text" }
               - { label: "购买按钮", name: "buyBtn", widget: "string" }
               - { label: "底部提示", name: "note", widget: "string" }
+              - { label: "关于标题前缀", name: "aboutLabel", widget: "string" }
+              - { label: "关于正文", name: "about", widget: "text" }
+              - { label: "首屏 / 页脚短句", name: "tagline", widget: "text" }
           - label: "中文文案"
             name: "zh"
             widget: "object"
@@ -35,6 +38,9 @@ collections:
               - { label: "副标题", name: "subtitle", widget: "text" }
               - { label: "购买按钮", name: "buyBtn", widget: "string" }
               - { label: "底部提示", name: "note", widget: "string" }
+              - { label: "关于标题前缀", name: "aboutLabel", widget: "string" }
+              - { label: "关于正文", name: "about", widget: "text" }
+              - { label: "首屏 / 页脚短句", name: "tagline", widget: "text" }
           - label: "阿拉伯语文案"
             name: "ar"
             widget: "object"
@@ -43,6 +49,31 @@ collections:
               - { label: "副标题", name: "subtitle", widget: "text" }
               - { label: "购买按钮", name: "buyBtn", widget: "string" }
               - { label: "底部提示", name: "note", widget: "string" }
+              - { label: "关于标题前缀", name: "aboutLabel", widget: "string" }
+              - { label: "关于正文", name: "about", widget: "text" }
+              - { label: "首屏 / 页脚短句", name: "tagline", widget: "text" }
+          - label: "法语文案"
+            name: "fr"
+            widget: "object"
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "副标题", name: "subtitle", widget: "text" }
+              - { label: "购买按钮", name: "buyBtn", widget: "string" }
+              - { label: "底部提示", name: "note", widget: "string" }
+              - { label: "关于标题前缀", name: "aboutLabel", widget: "string" }
+              - { label: "关于正文", name: "about", widget: "text" }
+              - { label: "首屏 / 页脚短句", name: "tagline", widget: "text" }
+          - label: "西班牙语文案"
+            name: "es"
+            widget: "object"
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "副标题", name: "subtitle", widget: "text" }
+              - { label: "购买按钮", name: "buyBtn", widget: "string" }
+              - { label: "底部提示", name: "note", widget: "string" }
+              - { label: "关于标题前缀", name: "aboutLabel", widget: "string" }
+              - { label: "关于正文", name: "about", widget: "text" }
+              - { label: "首屏 / 页脚短句", name: "tagline", widget: "text" }
 
   - name: "catalog"
     label: "产品管理"
@@ -73,6 +104,18 @@ collections:
                   - { label: "简介", name: "desc", widget: "text" }
               - label: "阿拉伯语信息"
                 name: "ar"
+                widget: "object"
+                fields:
+                  - { label: "名称", name: "name", widget: "string" }
+                  - { label: "简介", name: "desc", widget: "text" }
+              - label: "法语信息"
+                name: "fr"
+                widget: "object"
+                fields:
+                  - { label: "名称", name: "name", widget: "string" }
+                  - { label: "简介", name: "desc", widget: "text" }
+              - label: "西班牙语信息"
+                name: "es"
                 widget: "object"
                 fields:
                   - { label: "名称", name: "name", widget: "string" }
