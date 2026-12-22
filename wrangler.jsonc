@@ -1,12 +1,10 @@
 {
   // Cloudflare Pages 部署配置（纯静态站点：把 astro build 产出的 dist/ 作为静态资产部署）
-  // 这是 Cloudflare 新版“Pages 跑在 Workers 上”流程的必备文件，缺失会报
-  // “Missing entry-point to Worker script or to assets directory”。
+  // assets-only Worker（没有 main 脚本）：只能写 directory，不能写 binding。
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sunmote-store",
   "compatibility_date": "2025-01-01",
   "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS"
+    "directory": "./dist"
   }
 }
